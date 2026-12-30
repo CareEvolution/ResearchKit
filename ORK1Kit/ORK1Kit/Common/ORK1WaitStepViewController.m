@@ -72,9 +72,15 @@
         }
         
         _waitStepView = [[ORK1WaitStepView alloc] initWithIndicatorType:[self waitStep].indicatorType];
-        _waitStepView.frame = self.view.bounds;
-        _waitStepView.autoresizingMask = UIViewAutoresizingFlexibleWidth|UIViewAutoresizingFlexibleHeight;
+        _waitStepView.translatesAutoresizingMaskIntoConstraints = NO;
         [self.view addSubview:_waitStepView];
+        
+        [NSLayoutConstraint activateConstraints:@[
+            [_waitStepView.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor],
+            [_waitStepView.leadingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.leadingAnchor],
+            [_waitStepView.trailingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.trailingAnchor],
+            [_waitStepView.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor]
+        ]];
         
         _waitStepView.headerView.captionLabel.text = [self waitStep].title;
         _waitStepView.headerView.instructionTextView.textValue = _updatedText;
