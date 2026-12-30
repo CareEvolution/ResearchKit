@@ -1155,7 +1155,7 @@ static NSString *const _ChildNavigationControllerRestorationKey = @"childNavigat
             _pageViewController.navigationItem.titleView = viewController.navigationItem.titleView;
         }
         
-        // For ResearchKit views on iPhone Duo, prefer the traditional horizontal navigation bar.
+#if __apple_build_version__ >= 21000401
         if (@available(iOS 27.1, *)) {
             for (UIBarButtonItem *item in _pageViewController.toolbarItems) {
                 item.axisBehavior = UIBarButtonItemAxisBehaviorHorizontalOnly;
@@ -1163,6 +1163,7 @@ static NSString *const _ChildNavigationControllerRestorationKey = @"childNavigat
             _pageViewController.navigationItem.leftBarButtonItem.axisBehavior = UIBarButtonItemAxisBehaviorHorizontalOnly;
             _pageViewController.navigationItem.rightBarButtonItem.axisBehavior = UIBarButtonItemAxisBehaviorHorizontalOnly;
         }
+#endif
     }
 }
 
